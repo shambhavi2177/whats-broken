@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Issues</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <nav class="bg-white shadow p-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold">Reported Issues</h1>
+        <a href="/" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded">Back</a>
+    </nav>
+
+    <div class="max-w-2xl mx-auto mt-8 bg-white p-6 rounded shadow">
+        <ul>
+            <% if (issues.length === 0) { %>
+                <li class="text-gray-500">No issues reported yet.</li>
+            <% } else { %>
+                <% issues.forEach(issue => { %>
+                    <li class="border-b py-2">
+                        <span class="font-bold"><%= issue.title %></span> - <%= issue.status %>
+                        <p class="text-sm text-gray-600"><%= issue.description %></p>
+                    </li>
+                <% }) %>
+            <% } %>
+        </ul>
+    </div>
+
+</body>
+</html>

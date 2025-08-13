@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>What's Broken?</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f5f5f5;
+      background-image: url("data:image/svg+xml,%3Csvg width='52' height='26' viewBox='0 0 52 26' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e5e5e5' fill-opacity='0.2'%3E%3Cpath d='M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      font-family: 'Inter', sans-serif;
+    }
+    #progress-bar {
+      height: 6px;
+      background-color: #166534;
+      transform-origin: center center;
+      transition: width 4s linear;
+      border-radius: 3px;
+    }
+    .title-font {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Progress Bar & Message -->
+  <div id="progress-container" class="fixed top-16 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 z-10 hidden">
+    <div id="progress-bar" class="w-1/2"></div>
+    <div id="progress-message" class="text-green-700 font-medium flex items-center space-x-2 opacity-0 transition-opacity duration-300 -mt-6">
+      <span>Form Submitted</span>
+      <span class="text-xl">✔</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="bg-gray-50 shadow p-4 flex justify-between items-center">
+    <div></div> <!-- Empty div for spacing -->
+    <div class="flex space-x-2">
+      <a href="/issues" class="bg-green-800 hover:bg-green-900 text-white px-4 py-2 rounded font-medium text-sm">View All Issues</a>
+      <a href="/admin" class="bg-green-800 hover:bg-green-900 text-white px-4 py-2 rounded font-medium text-sm">Admin</a>
+    </div>
+  </nav>
+
+  <!-- Form -->
+  <div class="max-w-md mx-auto mt-8 bg-gray-50 shadow-lg border border-gray-200 p-6 rounded-lg">
+    <h2 class="text-3xl font-semibold mb-4 text-gray-800 title-font text-center">What's Broken?</h2>
+
+    <form id="issue-form" action="/issues" method="POST" class="space-y-4">
+      <div>
+        <label class="block font-medium text-gray-700 mb-1 text-sm">Title</label>
+        <input type="text" name="title" class="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent" required>
+      </div>
+      <div>
+        <label class="block font-medium text-gray-700 mb-1 text-sm">Description</label>
+        <textarea name="description" class="w-full border border-gray-300 rounded-lg p-2 h-20 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent"></textarea>
+      </div>
+      <div>
+        <label class="block font-medium text-gray-700 mb-1 text-sm">Category</label>
+        <input type="text" name="category" class="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent">
+      </div>
+      <div>
+        <label class="block font-medium text-gray-700 mb-1 text-sm">Status</label>
+        <input type="text" name="status" value="open" class="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent">
+      </div>
+      <button type="submit" class="bg-green-800 hover:bg-green-900 text-white px-4 py-2 rounded-lg font-medium w-full text-sm">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('issue-form');
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const progressMessage = document.getElementById('progress-message');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Show progress container
+      progressContainer.classList.remove('hidden');
+
+      // Reset state
+      progressBar.style.width = '50vw';
+      progressMessage.style.opacity = 0;
+
+      // Start shrinking
+      setTimeout(() => {
+        progressBar.style.width = '0';
+      }, 50);
+
+      // Show message
+      setTimeout(() => {
+        progressMessage.style.opacity = 1;
+      }, 500);
+
+      // Hide everything and clear form after animation (4s)
+      setTimeout(() => {
+        progressContainer.classList.add('hidden');
+        progressMessage.style.opacity = 0;
+        form.reset(); // Clear inputs
+      }, 4000);
+    });
+
+    // Ensure progress container is hidden if navigating back
+    window.addEventListener('pageshow', () => {
+      progressContainer.classList.add('hidden');
+      progressMessage.style.opacity = 0;
+    });
+  </script>
+
+</body>
+</html>
