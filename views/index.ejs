@@ -74,33 +74,60 @@
     const progressBar = document.getElementById('progress-bar');
     const progressMessage = document.getElementById('progress-message');
 
-    form.addEventListener('submit', function(event) {
-      event.preventDefault();
+    // form.addEventListener('submit', function(event) {
+    //   event.preventDefault();
 
-      // Show progress container
-      progressContainer.classList.remove('hidden');
+    //   // Show progress container
+    //   progressContainer.classList.remove('hidden');
 
-      // Reset state
-      progressBar.style.width = '50vw';
-      progressMessage.style.opacity = 0;
+    //   // Reset state
+    //   progressBar.style.width = '50vw';
+    //   progressMessage.style.opacity = 0;
 
-      // Start shrinking
-      setTimeout(() => {
-        progressBar.style.width = '0';
-      }, 50);
+    //   // Start shrinking
+    //   setTimeout(() => {
+    //     progressBar.style.width = '0';
+    //   }, 50);
 
-      // Show message
-      setTimeout(() => {
-        progressMessage.style.opacity = 1;
-      }, 500);
+    //   // Show message
+    //   setTimeout(() => {
+    //     progressMessage.style.opacity = 1;
+    //   }, 500);
 
-      // Hide everything and clear form after animation (4s)
-      setTimeout(() => {
-        progressContainer.classList.add('hidden');
-        progressMessage.style.opacity = 0;
-        form.reset(); // Clear inputs
-      }, 4000);
+    //   // Hide everything and clear form after animation (4s)
+    //   setTimeout(() => {
+    //     progressContainer.classList.add('hidden');
+    //     progressMessage.style.opacity = 0;
+    //     form.reset(); // Clear inputs
+    //   }, 4000);
+    // });
+
+    form.addEventListener('submit', async function(event) {
+    event.preventDefault(); // keep this for custom handling
+
+    // Show animation
+    progressContainer.classList.remove('hidden');
+    progressBar.style.width = '50vw';
+    progressMessage.style.opacity = 0;
+    setTimeout(() => progressBar.style.width = '0', 50);
+    setTimeout(() => progressMessage.style.opacity = 1, 500);
+
+    // Send form data to backend
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    await fetch('/issues', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
     });
+
+    // After animation finishes, go to issues page
+    setTimeout(() => {
+        window.location.href = '/issues';
+    }, 4000);
+});
+
 
     // Ensure progress container is hidden if navigating back
     window.addEventListener('pageshow', () => {
